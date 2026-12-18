@@ -1,0 +1,22 @@
+{
+  "name": "mern-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN stack task manager (MongoDB, Express, React, Node.js)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "render:build": "npm install --include=dev && npm --prefix server install --include=dev && npm --prefix client install --include=dev && npm run build",
+    "db": "node scripts/start-db.mjs",
+    "seed": "npm --prefix server run seed",
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test:api": "node scripts/api-test.mjs",
+    "db:check": "npm --prefix server run db:check"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
